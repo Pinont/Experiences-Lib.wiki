@@ -1,48 +1,9 @@
+# Creating Command
+
 Simple way to create a command using SimpleCommand
+***The SimpleCommand Can handle multiple commands in one class. So you can add multiple commands in one class!***
 
 ```java
-import com.pinont.experiences.api.commands.SimpleCommand;
-import com.pinont.experiences.api.commands.SimpleCommandManager;
-import org.bukkit.command.Command;
-import org.bukkit.command.CommandSender;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.List;
-import java.util.Map;
-
-public class SomeCommand extends SimpleCommand {
-
-    public SomeCommand() {
-        this.addCommand(new SimpleCommandManager("a") {
-            @Nullable
-            @Override
-            public Map<Integer, List<String>> args() {
-                return Map.of(0, List.of("a", "b", "c"));
-            }
-
-            @Override
-            public void execute(CommandSender sender, Command command, String[] args) {
-                sender.sendMessage("Hello World!");
-            }
-        }, CommandSenderType.BOTH);
-    }
-
-}
-```
-
-# TabComplete()
-But if you want to edit the way tabComplete works, you can override the `tabComplete` method
-
-```java
-import com.pinont.experiences.api.commands.SimpleCommand;
-import com.pinont.experiences.api.commands.SimpleCommandManager;
-import org.bukkit.command.Command;
-import org.bukkit.command.CommandSender;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.List;
-import java.util.Map;
-
 public class SomeCommand extends SimpleCommand {
 
     public SomeCommand() {
@@ -57,18 +18,32 @@ public class SomeCommand extends SimpleCommand {
             public void execute(CommandSender sender, Command command, String[] args) {
                 sender.sendMessage("Hello World!");
             }
-            
-            @Override
-            public List<String> tabComplete(CommandSender sender, Command command, String[] args) {
-                return List.of("a", "b", "c"); // or else
-            }
         }, CommandSenderType.BOTH);
     }
 
 }
 ```
 
-***You may ask why should I need to write `this.addCommand()`. It's just because the SimpleCommand Can handle multiple commands in one class. So you can add multiple commands in one class!***
+# TabComplete()
+
+This method is used to provide a list of strings that can be used as arguments in the command.
+
+You can edit the way it works by overriding the `tabComplete` method.
+
+This method is working the same as the `onTabComplete` method in the `TabCompleter` interface.
+
+```java
+public SomeCommand() {
+    this.addCommand(new SimpleCommandManager("a") {
+        // rest of the code ...
+
+        @Override
+        public List<String> tabComplete(CommandSender sender, Command command, String[] args) {
+            // Provide a list of strings that can be used as arguments in the command
+        }
+    }, CommandSenderType.BOTH);
+}
+```
 
 # args()
 
