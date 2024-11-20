@@ -1,93 +1,65 @@
-# Welcome to the Experiences-Lib wiki!
+# Welcome to the Experiences Library wiki
 
 _***Coming Soon full version in 2025!***_
 
-# Creating Command
+Experiences is a minecraft plugin development framework that provides a new experience of developing minecraft plugins.
 
-Simple way to create a command using SimpleCommand
+## Features (WIP)
 
-```java
-import com.pinont.experiences.api.commands.SimpleCommand;
-import com.pinont.experiences.api.commands.SimpleCommandManager;
-import org.bukkit.command.Command;
-import org.bukkit.command.CommandSender;
-import org.jetbrains.annotations.Nullable;
+* [ ] Automatic command registration
+* [ ] Automatic event listener registration
+* [ ] Automatic configuration file generation
+* [ ] Automatic language file generation
+* [ ] Automatic database connection
+* [ ] Automatic plugin update checker
+* [ ] Automatic plugin metrics
+* [X] Simple method to create an Item using `ItemBuilder`
+* [X] Simple method to create an Entity using `EntityBuilder` *(Without summoning the entity)* _*Experimental*_
+* [X] Create a GUI using `Gui`
+* [ ] Rework Economy System
+* [X] Rework Scoreboard System _*Experimental*_
+* [X] Rework Messaging Method
+* [ ] Rework Configuration Method
+* [X] New way to select an area _*Experimental*_
 
-import java.util.List;
-import java.util.Map;
+# How to use
 
-public class SomeCommand extends SimpleCommand {
+Please follow the steps below to use the Experiences framework in your plugin.
 
-    public SomeCommand() {
-        this.addCommand(new SimpleCommandManager("a") {
-            @Nullable
-            @Override
-            public Map<Integer, List<String>> args() {
-                return Map.of(0, List.of("a", "b", "c"));
-            }
+## Add the Experiences dependency
 
-            @Override
-            public void execute(CommandSender sender, Command command, String[] args) {
-                sender.sendMessage("Hello World!");
-            }
-        }, CommandSenderType.BOTH);
-    }
+```xml
+<!-- rest of the code ... <dependencies> -->
 
-}
+    <dependency>
+        <groupId>com.pinont</groupId>
+        <artifactId>experiences</artifactId>
+        <version>Latest version of Experiences</version>
+        <scope>compile</scope>
+    </dependency>
+
+<!-- rest of the code ... </dependencies> -->
 ```
 
-## - TabComplete()
-But if you want to edit the way tabComplete works, you can override the `tabComplete` method
+## Setting up the MainClass
 
 ```java
-import com.pinont.experiences.api.commands.SimpleCommand;
-import com.pinont.experiences.api.commands.SimpleCommandManager;
-import org.bukkit.command.Command;
-import org.bukkit.command.CommandSender;
-import org.jetbrains.annotations.Nullable;
+import com.pinont.experiences.plugin.ExpPlugin;
 
-import java.util.List;
-import java.util.Map;
+public class MainClass extends ExpPlugin {
 
-public class SomeCommand extends SimpleCommand {
+    @Override
+    public void onPluginStart() {
+        this.addListener(new SomeEventListener());
 
-    public SomeCommand() {
-        this.addCommand(new SimpleCommandManager("a") {
-            @Nullable
-            @Override
-            public Map<Integer, List<String>> args() {
-                return Map.of(0, List.of("args1", "args2", "args3"));
-            }
-
-            @Override
-            public void execute(CommandSender sender, Command command, String[] args) {
-                sender.sendMessage("Hello World!");
-            }
-            
-            @Override
-            public List<String> tabComplete(CommandSender sender, Command command, String[] args) {
-                return List.of("a", "b", "c"); // or else
-            }
-        }, CommandSenderType.BOTH);
+        this.addCommand(new SomeCommand());
     }
 
+    @Override
+    public void onPluginStop() { /* Do something when the plugin is being disabled */ }
+
+    public static MainClass getInstance() {
+        return (MainClass) ExpPlugin.getPlugin();
+    }
 }
 ```
-
-***You may ask why should I need to write `this.addCommand()`. It's just because the SimpleCommand Can handle multiple commands in one class. So you can add multiple commands in one class!***
-
-## - args()
-
-This is a simple way to add arguments to the command.
-so you don't need to wasting time by checking strings length for providing an argument.
-
-## - execute()
-This method works the same as the `onCommand` method in the `CommandExecutor` interface.
-
-## - CommandSenderType
-
-I saw that when ever I create a command, I always need to check if the command can be executed by console or player. So I created a `CommandSenderType` to make it easier to check if the command can be executed by console or player.
-
-- `CommandSenderType.BOTH` - Command can be executed by both console and player
-- `CommandSenderType.CONSOLE` - Command can only be executed by console
-- `CommandSenderType.PLAYER` - Command can only be executed by player
