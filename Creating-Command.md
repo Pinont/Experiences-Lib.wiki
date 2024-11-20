@@ -1,6 +1,7 @@
 # Creating Command
 
 Simple way to create a command using SimpleCommand
+
 ***The SimpleCommand Can handle multiple commands in one class. So you can add multiple commands in one class!***
 
 ```java
