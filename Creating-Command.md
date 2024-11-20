@@ -48,8 +48,7 @@ public SomeCommand() {
 
 # args()
 
-This is a simple way to add arguments to the command.
-so you don't need to wasting time by checking strings length for providing an argument.
+This is a simple way to add arguments to the command, so you don't have to wasting time by checking strings length for providing an argument.
 
 # execute()
 This method works the same as the `onCommand` method in the `CommandExecutor` interface.
