@@ -1,1 +1,1 @@
-\*\*\*Coming soon full version on 2025!\*\*\*
+Coming soon full version on 2025!
