@@ -1,5 +1,3 @@
-# \*\*\*Coming Soon full version in 2025!\*\*\*
-
 Experiences is a minecraft plugin development framework that provides a new experience of developing minecraft plugins.
 
 # Features (WIP)
