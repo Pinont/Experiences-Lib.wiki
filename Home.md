@@ -4,8 +4,8 @@ Experiences is a minecraft plugin development framework that provides a new expe
 
 # Features (WIP)
 
-* [ ] Automatic command registration
-* [ ] Automatic event listener registration
+* [X] Automatic command registration
+* [X] Automatic event listener registration
 * [ ] Automatic configuration file generation
 * [ ] Automatic language file generation
 * [ ] Automatic database connection
