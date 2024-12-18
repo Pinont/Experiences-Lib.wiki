@@ -20,22 +20,54 @@ You can setup an entity using EntityBuilder.
 
 ### Method
 
-- getPassenger(Entity entity)
+- addPassenger(Entity entity)
+
 - addScoreboardTag(String[] tag)
+
 - setFireTicks(int i)
+
 - setGlowing(boolean bool)
+
 - setInvulnerable(boolean bool)
+
 - setSilent(boolean bool)
+
 - hasGravity(boolean bool)
+
 - setVelocity(Vector vec)
+
 - setPersistent(Boolean bool)
+
 - setFreezingTicks(int i)
+
 - setCustomNameVisible(Boolean bool)
+
 - setPortalCooldown(int i)
+
 - setFallingDistance(float f)
+
 - setRotation(float yaw, float pitch)
+
 - setTicksLived(int i)
+
 - setVisibleByDefault(boolean bool)
+
 - setVisualFire(boolean bool)
+
 - spawn(Location loc)
+
 - spawn(World world, double x, double y, double z)
+
+### Method Detail
+
+#### addPassenger
+
+```java
+EntityBuilder addPassenger(Entity entity)
+```
+
+Add passenger to an entity Vehicle
+
+**Parameter:** entity - passenger
+
+**Returns:** EntityBuilder
